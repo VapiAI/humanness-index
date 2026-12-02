@@ -130,7 +130,6 @@ const main = async (): Promise<void> => {
     process.exit(1);
   }
   const synthesize = transport.synthesize;
-  const voiceMap = requireVoiceMap(model.providerId, model.vendorModelId);
 
   const upload = flags.has('upload');
   const force = flags.has('force');
@@ -156,6 +155,7 @@ const main = async (): Promise<void> => {
   const voices = SOURCE_VOICE_IDS.filter(
     (voiceId) => !voiceFilter || voiceFilter.has(voiceId),
   );
+  const voiceMap = requireVoiceMap(model.providerId, model.vendorModelId, voices);
   const jobs: ClipJob[] = [];
   for (const voiceId of voices) {
     for (const prompt of PROMPTS) {

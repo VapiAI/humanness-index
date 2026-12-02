@@ -78,6 +78,14 @@ const STATIC_CLONED_VOICE_IDS: Record<string, VoiceMap> = {
   neuphonic: {},
   hume: {},
   sesame: {},
+  // Index-made instant clones (private Fish models) used for s3-pro. The
+  // s2.1-pro clips were vendor-rendered on Fish's own clones.
+  fish: {
+    'voice-clara': 'af14d6a71e344814b20b3ba3ac4f9aa8',
+    'voice-emma': '941162604d2141a08e469c4d3077d236',
+    'voice-godfrey': '5e4074ffeb9e47808acee51f586f7755',
+    'voice-nelliot': '6b8feb6834864dcc839cec8e8905abd1',
+  },
 };
 
 const LOCAL_VOICES_PATH = resolve(import.meta.dir, 'voices.local.json');
@@ -113,14 +121,15 @@ export const voiceMapKeyForModel = (providerId: string, vendorModelId?: string):
     ? 'elevenlabs-v4'
     : providerId;
 
-/** Full 4-voice map for a provider/model, or a clear missing-clone error. */
+/** Voice map for a provider/model covering `voices`, or a clear missing-clone error. */
 export const requireVoiceMap = (
   providerId: string,
   vendorModelId?: string,
+  voices: readonly SourceVoiceId[] = SOURCE_VOICE_IDS,
 ): Record<SourceVoiceId, string> => {
   const mapKey = voiceMapKeyForModel(providerId, vendorModelId);
   const map = clonedVoiceIds()[mapKey] ?? {};
-  const missing = SOURCE_VOICE_IDS.filter((voiceId) => !map[voiceId]);
+  const missing = voices.filter((voiceId) => !map[voiceId]);
   if (missing.length > 0) {
     throw new Error(
       `Voice map ${mapKey} is missing cloned voice ids for: ${missing.join(', ')}. ` +

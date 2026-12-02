@@ -206,6 +206,18 @@ dropped in; the originals supersede them.)
 
 ## Provider quirks worth knowing
 
+- **Fish Audio S3-Pro (2026-12-01)**: `s3-pro` over the existing msgpack
+  WebSocket transport. Unlike S2.1-Pro (vendor-rendered on Fish's clones),
+  the clips use four Index-made instant clones (private models, ids in
+  `voices.ts`) from 28-second mono 44.1 kHz excerpts: Clara Recording 2
+  from 0:30, Emma Recording 2 from 0:30, Godfrey Recording 2 from 0:01.5
+  (Recording 1 exceeds the Drive connector's 10 MB limit) and Nelliot's
+  Jordan recording from 33:00 (dual mono, one speaker). No excerpt contains
+  an arena line. All 80 clips passed whisper.cpp base.en checks (mean WER
+  0.015, max 0.10 from digit formatting) and a median-F0 check against
+  the human baseline and S2.1-Pro clips of the same voices. TTFB on the
+  stock voice: median 123 ms; S2.1-Pro measured 191 ms the same night.
+
 - **Murf (2026-10-27)**: Falcon 2.1 uses `falcon-2.1` explicitly. Older
   Falcon aliases now serve 2.1; Gen2 does not accept instant clones.
   `MURF_API_KEY` accepts the shared Development alias `MURF`. Cloning needs
