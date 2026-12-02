@@ -607,6 +607,67 @@ export const MODEL_ENTRIES: ModelEntry[] = [
       },
     ],
   },
+  {
+    id: 'elevenlabs-eleven-v3-conversational',
+    slug: 'elevenlabs-eleven-v3-conversational',
+    providerId: 'elevenlabs',
+    name: 'Eleven v3 Conversational',
+    apiModelId: 'eleven_v3_conversational',
+    arenaApiId: 'eleven_v3_conversational',
+    status: 'active',
+    stats: {
+      latencyMs: pipelineTtfb(
+        199,
+        'Median of 50 sequential Text to Dialogue WebSocket trials after two discarded warm ups, December 1, 2026; PCM 24 kHz; Clara v4 Instant Voice Clone; stability 0.35, similarity 0.95. Includes network RTT, excludes WebSocket connection setup.',
+        '2026-12-01',
+      ),
+      languages: {
+        value: '70+',
+        sourceUrl: 'https://elevenlabs.io/docs/overview/models',
+        asOf: '2026-12-01',
+      },
+      pricing: {
+        value: '$40',
+        sourceUrl: 'https://elevenlabs.io/pricing/api',
+        asOf: '2026-12-01',
+        note: 'Published ElevenAPI rate of $0.04 per 1K characters, normalized to $40 per 1M. Enterprise contract rates may differ.',
+      },
+      streaming: {
+        value: true,
+        sourceUrl: 'https://elevenlabs.io/docs/api-reference/text-to-dialogue/ttd-websocket',
+        asOf: '2026-12-01',
+      },
+      voiceCloning: {
+        value: 'Instant voice cloning',
+        sourceUrl: 'https://elevenlabs.io/pricing/api',
+        asOf: '2026-12-01',
+        note: 'The benchmark uses the same Instant Voice Clones as the v4 models, made from 30 second licensed reference samples.',
+      },
+    },
+    voiceProfile: 33,
+    sample: {
+      fallbackClip: clip('voice-clara', 'elevenlabs', 'eleven_v3_conversational', 'clip-10', '2ca8cb9d78fb9035ae77ffa7fb50a592'),
+    },
+    copy: [
+      {
+        heading: 'Background',
+        paragraphs: ["Eleven v3 Conversational is the realtime version of Eleven v3, built for natural speech with high emotional range and served over ElevenLabs' Text to Dialogue WebSocket. ElevenLabs now lists it as its previous generation realtime model, behind the v4 family, and it supports more than 70 languages."],
+        sourceUrls: ['https://elevenlabs.io/docs/overview/models'],
+      },
+      {
+        heading: 'On the Index',
+        paragraphs: ["The arena clips use the same four Instant Voice Clones as the v4 models, made from 30 second excerpts of the licensed Clara, Emma, Godfrey, and Nelliot recordings. Each clone reads all 20 frozen prompts through the Text to Dialogue WebSocket with stability 0.35 and similarity 0.95. Our December 1, 2026 benchmark measured a median of 199 ms to first audio over 50 sequential PCM streaming trials after two discarded warm ups, using the same Clara clone and including network RTT."],
+        sourceUrls: ['https://elevenlabs.io/docs/api-reference/text-to-dialogue/ttd-websocket'],
+      },
+    ],
+    faq: [
+      HOW_TESTED('Eleven v3 Conversational'),
+      {
+        question: 'How does Eleven v3 Conversational relate to Eleven v3?',
+        answer: 'Eleven v3 targets produced speech, while v3 Conversational is its realtime variant for voice agents. On the Index, v3 Conversational is heard through the v4 Instant Voice Clones and Eleven v3 through the earlier professional clones of the same four speakers.',
+      },
+    ],
+  },
 
   /* ------------------------------- Cartesia ------------------------------- */
   {
@@ -1524,6 +1585,88 @@ export const MODEL_ENTRIES: ModelEntry[] = [
       },
     ],
   },
+  {
+    id: 'inworld-tts-2-flash',
+    slug: 'inworld-tts-2-flash',
+    providerId: 'inworld',
+    name: 'TTS-2 Flash',
+    apiModelId: 'tts-2-flash',
+    arenaApiId: 'tts-2-flash',
+    status: 'active',
+    releaseDate: {
+      value: '2026-08-09',
+      sourceUrl: 'https://docs.inworld.ai/release-notes/tts',
+      asOf: '2026-12-01',
+    },
+    stats: {
+      latencyMs: pipelineTtfb(
+        171,
+        'Median of 50 sequential WebSocket trials, December 1, 2026; Clara Index-made clone; includes network RTT from the benchmark machine.',
+        '2026-12-01',
+      ),
+      languages: {
+        value: '200+',
+        sourceUrl: 'https://docs.inworld.ai/release-notes/tts',
+        asOf: '2026-12-01',
+        note: 'Inworld counts 200+ languages and locales, the same coverage as TTS-2.',
+      },
+      pricing: {
+        value: '$15',
+        sourceUrl: 'https://inworld.ai/pricing',
+        asOf: '2026-12-01',
+        note: 'On-demand rate, $15 per 1M characters; TTS-2 is $25 per 1M.',
+      },
+      streaming: {
+        value: true,
+        sourceUrl:
+          'https://docs.inworld.ai/api-reference/ttsAPI/texttospeech/synthesize-speech-websocket',
+        asOf: '2026-12-01',
+        note: 'Bidirectional WebSocket streaming.',
+      },
+      voiceCloning: {
+        value: 'Instant voice cloning',
+        sourceUrl: 'https://docs.inworld.ai/release-notes/tts',
+        asOf: '2026-12-01',
+        note: 'Professional Voice Cloning is TTS-2 only. The Index clones for this model were made fresh from 18 second excerpts.',
+      },
+    },
+    voiceProfile: 36,
+    sample: {
+      fallbackClip: clip(
+        'voice-clara',
+        'inworld',
+        'tts-2-flash',
+        'clip-10',
+        'ebc36f13fe90d17daa2d4e5b29b64de5',
+      ),
+    },
+    copy: [
+      {
+        heading: 'Background',
+        paragraphs: [
+          'Realtime TTS-2 Flash is the fastest member of the Inworld TTS-2 family, launched on August 9, 2026. Inworld describes it as its most cost-efficient model per character, with the same 200+ languages and locales as TTS-2, instant voice cloning, and timestamp alignment. Steering and Professional Voice Cloning stay on TTS-2.',
+        ],
+        sourceUrls: ['https://docs.inworld.ai/release-notes/tts'],
+      },
+      {
+        heading: 'On the Index',
+        paragraphs: [
+          'These clips do not use the clones behind the older Inworld entries. The Index team cloned the four licensed voices, Clara, Emma, Godfrey, and Nelliot, on a fresh Inworld workspace from 18 second excerpts, then rendered all 20 frozen prompts per voice through the Inworld API. Each clip was checked against the frozen script. In our 50 trial WebSocket benchmark it returned first audio in a median of 171 ms including network time.',
+        ],
+        sourceUrls: [
+          'https://docs.inworld.ai/api-reference/ttsAPI/texttospeech/synthesize-speech-websocket',
+        ],
+      },
+    ],
+    faq: [
+      HOW_TESTED('TTS-2 Flash'),
+      {
+        question: 'How does TTS-2 Flash differ from TTS-2 on the Index?',
+        answer:
+          'Flash is the faster and cheaper member of the TTS-2 family, at $15 per 1M characters on demand against $25 for TTS-2, without Steering or Professional Voice Cloning. Its clips also use new Index-made clones of the four source voices on a fresh Inworld workspace, not the clones behind the older Inworld entries.',
+      },
+    ],
+  },
 
   /* ------------------------------ Smallest.ai ----------------------------- */
   {
@@ -1605,6 +1748,79 @@ export const MODEL_ENTRIES: ModelEntry[] = [
         question: 'Which languages does Lightning v3.1 support?',
         answer:
           'The model card lists 12 languages spanning English, Hindi, Spanish, and nine Indian languages, with automatic language identification and mid-sentence code-switching; the Lightning V3 launch post lists 15 including French, German, Italian, Dutch, Swedish, and Portuguese.',
+      },
+    ],
+  },
+  {
+    id: 'smallestai-lightning-v31-pro',
+    slug: 'smallestai-lightning-v31-pro',
+    providerId: 'smallestai',
+    name: 'Lightning v3.1 Pro',
+    apiModelId: 'lightning_v3.1_pro',
+    arenaApiId: 'lightning-v31-pro',
+    status: 'active',
+    releaseDate: {
+      value: '2026-11-28',
+      sourceUrl: 'https://docs.smallest.ai/models/changelog/lightning-v-3-1',
+      asOf: '2026-12-01',
+      confidence: 'medium',
+      note: 'Date the preview checkpoint lightning_v3.1_pro_10_26 became the stable lightning_v3.1_pro for English, Spanish and Hindi; Smallest.ai gives no launch date for the Pro tier itself.',
+    },
+    stats: {
+      latencyMs: pipelineTtfb(
+        505,
+        'Median of 50 sequential HTTP streaming trials, December 1, 2026; Clara Index-made clone; includes network RTT from the benchmark machine.',
+        '2026-12-01',
+      ),
+      languages: {
+        value: 29,
+        sourceUrl: 'https://docs.smallest.ai/models/changelog/lightning-v-3-1',
+        asOf: '2026-12-01',
+        note: 'The Pro pool speaks English, Hindi and 27 added languages. The Index evaluates English only.',
+      },
+      voiceCloning: {
+        value: 'instant, 5-15 s sample',
+        sourceUrl:
+          'https://docs.smallest.ai/waves/documentation/voice-cloning/instant-clone-api',
+        asOf: '2026-12-01',
+        note: 'POST /waves/v1/voice-cloning; passing model lightning-v3.1-pro clones onto the Pro pool.',
+      },
+      // No published per-character price for Pro as of 2026-12-01.
+    },
+    voiceProfile: 37,
+    sample: {
+      fallbackClip: clip(
+        'voice-clara',
+        'smallestai',
+        'lightning-v31-pro',
+        'clip-10',
+        'bc1730c1b6ed9ed16d8776fc25bef5f1',
+      ),
+    },
+    copy: [
+      {
+        heading: 'Background',
+        paragraphs: [
+          'Lightning v3.1 Pro is the premium pool of the Smallest.ai Lightning v3.1 line. A new Pro checkpoint became the stable lightning_v3.1_pro for English, Spanish and Hindi when its preview ended on November 28, 2026, and the Pro pool now speaks 29 languages. Smallest.ai retired lightning_v3.1 on November 30, 2026 and now serves requests for it, or with no model set, with Pro.',
+        ],
+        sourceUrls: ['https://docs.smallest.ai/models/changelog/lightning-v-3-1'],
+      },
+      {
+        heading: 'On the Index',
+        paragraphs: [
+          'The Index team cloned the four licensed voices, Clara, Emma, Godfrey, and Nelliot, on Smallest.ai from 9 second excerpts, then rendered all 20 frozen prompts per voice through the Smallest.ai API. Each clip was checked against the frozen script. In our 50 trial HTTP streaming benchmark it returned first audio in a median of 505 ms including network time.',
+        ],
+        sourceUrls: [
+          'https://docs.smallest.ai/waves/documentation/voice-cloning/instant-clone-api',
+        ],
+      },
+    ],
+    faq: [
+      HOW_TESTED('Lightning v3.1 Pro'),
+      {
+        question: 'What happened to Lightning v3.1?',
+        answer:
+          'Smallest.ai retired lightning_v3.1 on November 30, 2026 and now serves requests for it with lightning_v3.1_pro, so the voice may change. The Index keeps its Lightning v3.1 entry with the clips rendered before the retirement and tests Lightning v3.1 Pro separately.',
       },
     ],
   },
@@ -1929,6 +2145,89 @@ export const MODEL_ENTRIES: ModelEntry[] = [
       },
     ],
   },
+  {
+    id: 'fish-drama-3',
+    slug: 'fish-drama-3',
+    providerId: 'fish',
+    name: 'Drama 3',
+    apiModelId: 'drama-3',
+    arenaApiId: 'drama-3',
+    status: 'active',
+    releaseDate: {
+      value: '2026-10-13',
+      sourceUrl: 'https://fish.audio/blog/fish-audio-drama-3/',
+      asOf: '2026-12-01',
+    },
+    stats: {
+      latencyMs: pipelineTtfb(
+        150,
+        'Median of 50 sequential live streaming trials, December 2026, over the msgpack WebSocket stream on the default stock voice; includes network RTT from the benchmark machine.',
+        '2026-12-01',
+      ),
+      languages: {
+        value: 83,
+        sourceUrl: 'https://fish.audio/blog/fish-audio-drama-3/',
+        asOf: '2026-12-01',
+      },
+      pricing: {
+        value: '$50',
+        sourceUrl:
+          'https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits',
+        asOf: '2026-12-01',
+        note: 'Billed per 1M UTF-8 bytes. A launch rate of $10 runs through December 14, 2026.',
+      },
+      streaming: {
+        value: true,
+        sourceUrl:
+          'https://docs.fish.audio/api-reference/endpoint/websocket/tts-live',
+        asOf: '2026-12-01',
+        note: 'Drama 3 runs over the same realtime WebSocket as the other Fish models; the Index rendered and benchmarked it there.',
+      },
+      voiceCloning: {
+        value: 'instant, 10-30 s sample',
+        sourceUrl:
+          'https://docs.fish.audio/developer-guide/sdk-guide/cookbook/instant-voice-cloning',
+        asOf: '2026-12-01',
+        note: 'Drama 3 reads saved voice models by reference id, including the Index-made clones.',
+      },
+    },
+    voiceProfile: 32,
+    sample: {
+      fallbackClip: clip(
+        'voice-clara',
+        'fish',
+        'drama-3',
+        'clip-10',
+        'ec4a352c49dedd821b641d9b3d61d658',
+      ),
+    },
+    copy: [
+      {
+        heading: 'Background',
+        paragraphs: [
+          'Drama 3 is the expressive Fish Audio model, launched on October 13, 2026. Fish says it does its best work on scripted lines rendered once and kept, and it speaks 83 languages.',
+        ],
+        sourceUrls: ['https://fish.audio/blog/fish-audio-drama-3/'],
+      },
+      {
+        heading: 'At a glance',
+        paragraphs: [
+          'The arena clips use the same four Index-made Fish clones as S3-Pro, reading the 20 frozen prompts through the realtime WebSocket, and every clip was checked against the frozen script. Drama 3 acts out the scripted hesitations in the prompts with pauses of around a second, so its clips run longer than other models. In our 50 trial benchmark it returned first audio in a median of 150 ms including network time.',
+        ],
+        sourceUrls: [
+          'https://docs.fish.audio/api-reference/endpoint/websocket/tts-live',
+        ],
+      },
+    ],
+    faq: [
+      HOW_TESTED('Drama 3'),
+      {
+        question: 'How does Drama 3 compare with S3-Pro on the Index?',
+        answer:
+          'Both models read the same 20 frozen prompts through the same four Index-made Fish clones, so a battle between them isolates the model. Fish positions Drama 3 for expressive scripted lines rather than live conversation.',
+      },
+    ],
+  },
 
   /* --------------------------------- Human -------------------------------- */
   // The Human baseline: the four source-voice actors reading the same 20
@@ -2070,6 +2369,170 @@ export const MODEL_ENTRIES: ModelEntry[] = [
       {
         question: 'Which Murf model and voices does the Index test?',
         answer: 'The tested API model is falcon-2.1, using instant clones of Clara, Emma, Godfrey and Nelliot. Gen2 and stock library voices are not part of this result. Murf requires cloning access to be enabled on the workspace.',
+      },
+    ],
+  },
+
+  /* ------------------------------- Boson AI ------------------------------ */
+  {
+    id: 'boson-higgs-tts-3',
+    slug: 'boson-higgs-tts-3',
+    providerId: 'boson',
+    name: 'Higgs TTS 3',
+    apiModelId: 'higgs-tts-3',
+    arenaApiId: 'higgs-tts-3',
+    status: 'active',
+    releaseDate: {
+      value: '2026-06-04',
+      sourceUrl: 'https://www.lmsys.org/blog/2026-06-04-higgs-audio-v3-tts',
+      asOf: '2026-12-01',
+      confidence: 'medium',
+      note: 'Date of the LMSYS post announcing SGLang-Omni serving for Higgs Audio v3 TTS; Boson AI gives no release date in its docs.',
+    },
+    stats: {
+      latencyMs: pipelineTtfb(
+        388,
+        'Median of 50 sequential HTTP streaming trials, December 1, 2026; raw PCM 24 kHz; Clara Index-made clone; includes network RTT from the benchmark machine. An earlier run the same evening was discarded after the service returned erratic multi-second waits.',
+        '2026-12-01',
+      ),
+      languages: {
+        value: 102,
+        sourceUrl: 'https://docs.boson.ai/models/higgs-tts/overview',
+        asOf: '2026-12-01',
+        note: 'Higgs TTS 3.1 lists 197.',
+      },
+      streaming: {
+        value: true,
+        sourceUrl: 'https://docs.boson.ai/models/higgs-tts/streaming',
+        asOf: '2026-12-01',
+        note: 'Raw PCM over HTTP with stream: true, or text in over a WebSocket.',
+      },
+      voiceCloning: {
+        value: 'zero-shot, 3 s+ sample with transcript',
+        sourceUrl: 'https://docs.boson.ai/api-reference/audio/create-a-voice',
+        asOf: '2026-12-01',
+        note: 'Saved voices are created with POST /v1/audio/voices from a reference clip of at least 3 seconds plus its transcript; Boson recommends 5 to 30 seconds of clean speech.',
+      },
+    },
+    voiceProfile: 34,
+    sample: {
+      fallbackClip: clip(
+        'voice-clara',
+        'boson',
+        'higgs-tts-3',
+        'clip-10',
+        '0c5adee51c2bdfd2eb357009584f0fd0',
+      ),
+    },
+    copy: [
+      {
+        heading: 'Background',
+        paragraphs: [
+          'Higgs TTS 3 is one of two models on the Boson AI hosted Higgs TTS API, alongside Higgs TTS 3.1. It covers 102 languages, streams raw PCM over HTTP or takes text in over a WebSocket, and clones a voice zero-shot from a short reference clip and its transcript. Text input bills $14 per 1M characters, the same rate as Higgs TTS 3.1.',
+        ],
+        sourceUrls: [
+          'https://docs.boson.ai/models/higgs-tts/overview',
+          'https://docs.boson.ai/models/higgs-tts/streaming',
+          'https://docs.boson.ai/pricing',
+        ],
+      },
+      {
+        heading: 'On the Index',
+        paragraphs: [
+          'The Index team cloned the four licensed voices, Clara, Emma, Godfrey, and Nelliot, as saved Boson voices from 28 second excerpts and their transcripts, then rendered all 20 frozen prompts per voice through the Boson API. Each clip was checked against the frozen script.',
+        ],
+        sourceUrls: ['https://docs.boson.ai/api-reference/audio/create-a-voice'],
+      },
+    ],
+    faq: [
+      HOW_TESTED('Higgs TTS 3'),
+      {
+        question: 'How does Higgs TTS 3 relate to Higgs TTS 3.1?',
+        answer:
+          'Boson AI serves both models through the same endpoints, request fields, and price. Higgs TTS 3 covers 102 languages to 197 for Higgs TTS 3.1, and some preset voices work only on 3.1. The Index tests Higgs TTS 3 with saved clones of the four source voices.',
+      },
+    ],
+  },
+
+  /* ------------------------------ KugelAudio ----------------------------- */
+  {
+    id: 'kugelaudio-kugel-3-5',
+    slug: 'kugelaudio-kugel-3-5',
+    providerId: 'kugelaudio',
+    name: 'Kugel 3.5',
+    apiModelId: 'kugel-3.5',
+    arenaApiId: 'kugel-3-5',
+    status: 'active',
+    releaseDate: {
+      value: '2026-10-13',
+      sourceUrl: 'https://docs.elbic.com/changelog',
+      asOf: '2026-12-01',
+      confidence: 'medium',
+      note: 'Date kugel-3.5 became the default text to speech model; KugelAudio published no separate release date.',
+    },
+    stats: {
+      latencyMs: pipelineTtfb(
+        148,
+        'Median of 50 sequential WebSocket trials, December 1, 2026; PCM 24 kHz; Clara Index-made clone; includes network RTT from the benchmark machine.',
+        '2026-12-01',
+      ),
+      languages: {
+        value: 39,
+        sourceUrl: 'https://docs.elbic.com/models',
+        asOf: '2026-12-01',
+        confidence: 'medium',
+        note: 'The models page lists 39 languages for Kugel 3 and says Kugel 3.5 runs with the same engine settings; it gives no separate count for Kugel 3.5.',
+      },
+      streaming: {
+        value: true,
+        sourceUrl: 'https://docs.elbic.com/models',
+        asOf: '2026-12-01',
+        note: 'Input text and output audio streaming.',
+      },
+      voiceCloning: {
+        value: 'zero-shot, consented reference audio',
+        sourceUrl: 'https://docs.elbic.com/features/voice-cloning',
+        asOf: '2026-12-01',
+        note: 'Voices are created with POST /v1/voices, which rejects requests unless speaker_consent is true. The Index clones used 28 second excerpts.',
+      },
+      // Pricing is per minute of audio (EUR 0.0525), with no per-character
+      // rate to normalize, so it renders as a dash.
+    },
+    voiceProfile: 35,
+    sample: {
+      fallbackClip: clip(
+        'voice-clara',
+        'kugelaudio',
+        'kugel-3-5',
+        'clip-10',
+        '01fe0121153cc4bc124dda31a0956e7e',
+      ),
+    },
+    copy: [
+      {
+        heading: 'Background',
+        paragraphs: [
+          'Kugel 3.5 is the newest KugelAudio model, built on Kugel 3 and trained to say short replies, timed pauses, and spelled out codes more reliably. It became the default model on the elbic developer platform on October 13, 2026, and it streams both input text and output audio.',
+        ],
+        sourceUrls: [
+          'https://docs.elbic.com/models',
+          'https://docs.elbic.com/changelog',
+        ],
+      },
+      {
+        heading: 'On the Index',
+        paragraphs: [
+          'The Index team cloned the four licensed voices, Clara, Emma, Godfrey, and Nelliot, on KugelAudio from 28 second excerpts, then rendered all 20 frozen prompts per voice through the KugelAudio API. Each clip was checked against the frozen script. In our 50 trial WebSocket benchmark it returned first audio in a median of 148 ms including network time.',
+        ],
+        sourceUrls: ['https://docs.elbic.com/features/voice-cloning'],
+      },
+    ],
+    faq: [
+      HOW_TESTED('Kugel 3.5'),
+      {
+        question: 'Why does Kugel 3.5 show no price per 1M characters?',
+        answer:
+          'KugelAudio bills Kugel 3.5 at €0.0525 per minute of generated audio, charged per second, rather than per character. With no per character rate to cite, the Index leaves the price blank.',
       },
     ],
   },

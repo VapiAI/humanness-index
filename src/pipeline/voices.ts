@@ -66,20 +66,52 @@ const STATIC_CLONED_VOICE_IDS: Record<string, VoiceMap> = {
     'voice-godfrey': 'minimax-godfrey',
     'voice-nelliot': 'minimax-nelliot',
   },
-  // Inworld: clones pending. The current INWORLD_API_KEY authenticates for
-  // synthesis but lacks the `voices` write scope needed to create clones. Use
-  // a key with that scope (or clone the four voices in the provider portal),
-  // then record the ids: `humanness:clone inworld --record voice-clara=<id> ...`.
-  inworld: {},
+  // Inworld: Index-made clones on the December 2026 workspace, used for
+  // TTS-2 Flash. The TTS-1.5-max and TTS-2 clips came from earlier clones.
+  inworld: {
+    'voice-clara': 'velvet-topaz-2054__arena_clara',
+    'voice-emma': 'velvet-topaz-2054__arena_emma',
+    'voice-godfrey': 'velvet-topaz-2054__arena_godfrey',
+    'voice-nelliot': 'velvet-topaz-2054__arena_nelliot',
+  },
   // Slots for expansion providers, filled by `humanness:clone` into
   // voices.local.json (source masters in results/source-voices/originals/).
-  // The active smallestai + neuphonic ids already live in voices.local.json.
-  smallestai: {},
+  // smallestai holds the Lightning v3.1 Pro clones; neuphonic's ids still live
+  // in voices.local.json.
+  smallestai: {
+    'voice-clara': 'voice_GrWR5wZEzZ',
+    'voice-emma': 'voice_LtCeGWohpE',
+    'voice-godfrey': 'voice_8v8zY7NXV8',
+    'voice-nelliot': 'voice_Xsli02dcMu',
+  },
   neuphonic: {},
   hume: {},
   sesame: {},
   // Index-made instant clones (private Fish models) used for s3-pro. The
   // s2.1-pro clips were vendor-rendered on Fish's own clones.
+  boson: {
+    'voice-clara': 'voice_b142adf550c45360127d7d8dd5c36562c3efcf220cfea315001c186ba7601435',
+    'voice-emma': 'voice_32f861524cb080a2812e0a741b018959bac86c4a24a16c99f41ae4e8e8f16f43',
+    'voice-godfrey': 'voice_5f3f0a9464b22f93725e5f70ab0f10a3bb7f2c8c66bff445c5ced1b02302af8d',
+    'voice-nelliot': 'voice_7ae4361115438c7b8aa96d5793c77dbba71d8035c8b5b225838cabfff9327ec4',
+  },
+  kugelaudio: {
+    'voice-clara': '2775',
+    'voice-emma': '2776',
+    'voice-godfrey': '2777',
+    'voice-nelliot': '2778',
+  },
+  heygen: {
+    'voice-clara': '2359fb1102e84fde8b2d8c8408668595',
+    'voice-emma': '1e0abdfee22048d59e0fa0fe78c6dc7d',
+    'voice-godfrey': '639bd417489a43208aac358f75dfa1a1',
+    'voice-nelliot': 'c24761f222344544917b46c1eb0be006',
+  },
+  vuilabs: {
+    'voice-clara': 'humanness-clara',
+    'voice-emma': 'humanness-emma',
+    'voice-godfrey': 'humanness-godfrey',
+  },
   fish: {
     'voice-clara': 'af14d6a71e344814b20b3ba3ac4f9aa8',
     'voice-emma': '941162604d2141a08e469c4d3077d236',
@@ -116,8 +148,12 @@ export const clonedVoiceIds = (): Record<string, VoiceMap> => {
 
 /** Some model families need different clones without changing older renders. */
 export const voiceMapKeyForModel = (providerId: string, vendorModelId?: string): string =>
-  providerId === 'elevenlabs' &&
-  (vendorModelId === 'eleven_v4' || vendorModelId === 'eleven_v4_turbo')
+  providerId === 'alibaba' && vendorModelId
+    ? `alibaba:${vendorModelId}`
+    : providerId === 'elevenlabs' &&
+  (vendorModelId === 'eleven_v4' ||
+    vendorModelId === 'eleven_v4_turbo' ||
+    vendorModelId === 'eleven_v3_conversational')
     ? 'elevenlabs-v4'
     : providerId;
 

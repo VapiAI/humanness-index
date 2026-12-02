@@ -536,4 +536,80 @@ export const PROVIDER_ENTRIES: ProviderEntry[] = [
       },
     ],
   },
+  {
+    id: 'boson',
+    slug: 'boson-ai',
+    name: 'Boson AI',
+    websiteUrl: 'https://www.boson.ai',
+    mark: 'boson.svg',
+    stats: {
+      pricing: {
+        value: '$14',
+        sourceUrl: 'https://docs.boson.ai/pricing',
+        asOf: '2026-12-01',
+        note: 'Text input at $0.014 per 1K characters, equivalent to $14 per 1M; generated audio is free. The same rate applies to higgs-tts-3 and higgs-tts-3.1.',
+      },
+    },
+    copy: [
+      {
+        heading: 'About Boson AI',
+        paragraphs: [
+          'Boson AI offers the hosted Higgs TTS API, which serves Higgs TTS 3 and Higgs TTS 3.1. Both models share the same endpoints, request fields, and price, and both clone a voice zero-shot from a short reference clip and its transcript.',
+        ],
+        sourceUrls: ['https://docs.boson.ai/models/higgs-tts/overview'],
+      },
+      {
+        heading: 'Platform and pricing',
+        paragraphs: [
+          'The API streams raw PCM over HTTP, or takes text in over a WebSocket as it arrives, and stores reusable custom voices made from a reference clip of at least 3 seconds plus its transcript. Text input bills $0.014 per 1,000 characters, a $14 per 1M rate, and generated audio is free.',
+        ],
+        sourceUrls: [
+          'https://docs.boson.ai/models/higgs-tts/streaming',
+          'https://docs.boson.ai/api-reference/audio/create-a-voice',
+          'https://docs.boson.ai/pricing',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'kugelaudio',
+    slug: 'kugelaudio',
+    name: 'KugelAudio',
+    websiteUrl: 'https://www.kugelaudio.com',
+    mark: 'kugelaudio.svg',
+    stats: {
+      languages: {
+        value: 39,
+        sourceUrl: 'https://docs.elbic.com/models',
+        asOf: '2026-12-01',
+        note: 'Kugel 3 covers 39 languages in a single multilingual model.',
+      },
+      // Billed per minute of generated audio (EUR 0.0525 for Kugel 3.5), not
+      // per character, so no per-1M price is shown.
+    },
+    copy: [
+      {
+        heading: 'About KugelAudio',
+        paragraphs: [
+          'KugelAudio builds European voice AI, and its developer platform and text to speech API are branded elbic. Kugel 3 covers 39 languages in a single multilingual model, and Kugel 3.5, built on Kugel 3, has been the default model since October 13, 2026.',
+        ],
+        sourceUrls: [
+          'https://www.kugelaudio.com',
+          'https://docs.elbic.com/models',
+          'https://docs.elbic.com/changelog',
+        ],
+      },
+      {
+        heading: 'Platform and pricing',
+        paragraphs: [
+          'The API streams input text and output audio, is served in EU and US regions, and clones voices zero-shot from reference audio once the speaker consent flag is set. Kugel 3.5 bills €0.0525 per minute of generated audio, charged per second, rather than per character, so the Index shows no price per 1M characters.',
+        ],
+        sourceUrls: [
+          'https://docs.elbic.com/models',
+          'https://docs.elbic.com/features/voice-cloning',
+          'https://www.kugelaudio.com/en/pricing',
+        ],
+      },
+    ],
+  },
 ];

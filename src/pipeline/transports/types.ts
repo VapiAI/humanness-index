@@ -24,6 +24,8 @@ export type CloneArgs = {
   displayName: string;
   /** Local sample files (wav/mp3). */
   sampleFiles: string[];
+  /** Target model, for providers whose clones are bound to one model. */
+  vendorModelId?: string;
 };
 
 export type TtfbTrialResult = { ttfbMs: number; connectMs: number };

@@ -86,13 +86,13 @@ const MARKS_DIR = resolve(import.meta.dir, '../../public/marks');
 
 describe('registry: ids, slugs, refs', () => {
   it('pins the collection counts (bump intentionally when adding entries)', () => {
-    // 13 providers / 29 models: the 12 vendors + 28 TTS models, plus the Human
+    // 15 providers / 35 models: the 14 vendors + 34 TTS models, plus the Human
     // baseline (provider `human`, model `human`). Two ElevenLabs entries are
-    // retired (2026-07-23), so the arena carries 27 of the 29.
-    expect(BASE_PROVIDER_ENTRIES.length).toBe(13);
-    expect(BASE_MODEL_ENTRIES.length).toBe(29);
-    expect(arenaProviderEntries().length).toBe(13);
-    expect(arenaModelEntries().length).toBe(27);
+    // retired (2026-07-23), so the arena carries 33 of the 35.
+    expect(BASE_PROVIDER_ENTRIES.length).toBe(15);
+    expect(BASE_MODEL_ENTRIES.length).toBe(35);
+    expect(arenaProviderEntries().length).toBe(15);
+    expect(arenaModelEntries().length).toBe(33);
     expect(BASE_MODEL_ENTRIES.filter((m) => m.status === 'unlisted')).toEqual([]);
   });
 
@@ -166,8 +166,14 @@ describe('registry: ids, slugs, refs', () => {
       'speechify-simba-3-2',
       'fish-s21-pro',
       'fish-s3-pro',
+      'fish-drama-3',
+      'elevenlabs-eleven-v3-conversational',
       'cartesia-sonic-36',
       'murf-falcon-21',
+      'inworld-tts-2-flash',
+      'smallestai-lightning-v31-pro',
+      'boson-higgs-tts-3',
+      'kugelaudio-kugel-3-5',
     ]);
     const seedIds = SEED_STANDINGS.models.map((row) => row.id);
     expect(new Set(seedIds).size).toBe(seedIds.length);
@@ -357,6 +363,12 @@ const EXPECTED_MODELS = [
     name: 'Eleven v4 Turbo',
   },
   {
+    id: 'elevenlabs-eleven-v3-conversational',
+    arenaId: 'elevenlabs:eleven_v3_conversational',
+    providerId: 'elevenlabs',
+    name: 'Eleven v3 Conversational',
+  },
+  {
     id: 'cartesia-sonic',
     arenaId: 'cartesia:sonic',
     providerId: 'cartesia',
@@ -443,10 +455,22 @@ const EXPECTED_MODELS = [
     name: 'TTS-2',
   },
   {
+    id: 'inworld-tts-2-flash',
+    arenaId: 'inworld:tts-2-flash',
+    providerId: 'inworld',
+    name: 'TTS-2 Flash',
+  },
+  {
     id: 'smallestai-lightning-v31',
     arenaId: 'smallestai:lightning-v31',
     providerId: 'smallestai',
     name: 'Lightning v3.1',
+  },
+  {
+    id: 'smallestai-lightning-v31-pro',
+    arenaId: 'smallestai:lightning-v31-pro',
+    providerId: 'smallestai',
+    name: 'Lightning v3.1 Pro',
   },
   {
     id: 'neuphonic-neu-hq',
@@ -473,6 +497,12 @@ const EXPECTED_MODELS = [
     name: 'S3-Pro',
   },
   {
+    id: 'fish-drama-3',
+    arenaId: 'fish:drama-3',
+    providerId: 'fish',
+    name: 'Drama 3',
+  },
+  {
     id: 'human',
     arenaId: 'human:human',
     providerId: 'human',
@@ -483,6 +513,18 @@ const EXPECTED_MODELS = [
     arenaId: 'murf:falcon-2-1',
     providerId: 'murf',
     name: 'Falcon 2.1',
+  },
+  {
+    id: 'boson-higgs-tts-3',
+    arenaId: 'boson:higgs-tts-3',
+    providerId: 'boson',
+    name: 'Higgs TTS 3',
+  },
+  {
+    id: 'kugelaudio-kugel-3-5',
+    arenaId: 'kugelaudio:kugel-3-5',
+    providerId: 'kugelaudio',
+    name: 'Kugel 3.5',
   },
 ];
 
@@ -500,6 +542,8 @@ const EXPECTED_PROVIDERS = [
   { id: 'fish', name: 'Fish Audio' },
   { id: 'human', name: 'Human' },
   { id: 'murf', name: 'Murf' },
+  { id: 'boson', name: 'Boson AI' },
+  { id: 'kugelaudio', name: 'KugelAudio' },
 ];
 
 const SOURCE_VOICE_IDS = [
@@ -539,9 +583,9 @@ describe('server/catalog derivation equality', () => {
         modelId: model.id,
       })),
     );
-    // 26 active TTS models x 4 voices + the Human baseline x 4 recorded
-    // voices = 104 (retired models leave the variant matrix with the arena).
-    expect(VARIANTS.length).toBe(108);
+    // 32 active TTS models x 4 voices + the Human baseline x 4 recorded
+    // voices = 132 (retired models leave the variant matrix with the arena).
+    expect(VARIANTS.length).toBe(132);
     expect(VARIANTS).toEqual(expectedVariants);
   });
 
@@ -1005,6 +1049,8 @@ describe('data/providers derivation equality', () => {
       'Fish Audio': 'fish.svg',
       Murf: 'murf.svg',
       Human: 'human.svg',
+      'Boson AI': 'boson.svg',
+      KugelAudio: 'kugelaudio.svg',
       // Overlay providers keep their marks wired for re-listing.
       ...Object.fromEntries(
         OVERLAY.providers.map((provider) => [provider.name, provider.mark]),
@@ -1123,8 +1169,8 @@ describe('unlisted entries are excluded from every derived surface', () => {
         listedProviderEntries().some((entry) => entry.id === provider.id),
       ).toBe(false);
     }
-    expect(listedModelEntries().length).toBe(29);
-    expect(listedProviderEntries().length).toBe(13);
+    expect(listedModelEntries().length).toBe(35);
+    expect(listedProviderEntries().length).toBe(15);
   });
 });
 
@@ -1178,8 +1224,16 @@ describe('frozen URL slugs (adjusted for the Grok rename)', () => {
     expect(slugById.get('speechify-simba-3-2')).toBe('speechify-simba-3-2');
     expect(slugById.get('fish-s21-pro')).toBe('fish-s2-1-pro');
     expect(slugById.get('fish-s3-pro')).toBe('fish-s3-pro');
+    expect(slugById.get('fish-drama-3')).toBe('fish-drama-3');
+    expect(slugById.get('elevenlabs-eleven-v3-conversational')).toBe('elevenlabs-eleven-v3-conversational');
     expect(slugById.get('human')).toBe('human');
     expect(slugById.get('murf-falcon-21')).toBe('murf-falcon-2-1');
+    expect(slugById.get('inworld-tts-2-flash')).toBe('inworld-tts-2-flash');
+    expect(slugById.get('smallestai-lightning-v31-pro')).toBe(
+      'smallestai-lightning-v31-pro',
+    );
+    expect(slugById.get('boson-higgs-tts-3')).toBe('boson-higgs-tts-3');
+    expect(slugById.get('kugelaudio-kugel-3-5')).toBe('kugelaudio-kugel-3-5');
     // Overlay slugs are frozen identity too: id and slug must already agree
     // with the store before an entry ever goes public.
     for (const model of OVERLAY.models) {
@@ -1189,6 +1243,7 @@ describe('frozen URL slugs (adjusted for the Grok rename)', () => {
 
   it('pins the provider slug table', () => {
     expect(BASE_PROVIDER_ENTRIES.map((p) => p.slug).sort()).toEqual([
+      'boson-ai',
       'canopy-labs',
       'cartesia',
       'elevenlabs',
@@ -1196,6 +1251,7 @@ describe('frozen URL slugs (adjusted for the Grok rename)', () => {
       'gradium',
       'human-baseline',
       'inworld',
+      'kugelaudio',
       'minimax',
       'murf',
       'neuphonic',

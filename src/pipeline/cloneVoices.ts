@@ -182,6 +182,7 @@ const main = async (): Promise<void> => {
         voiceKey: voiceId,
         displayName,
         sampleFiles: samples,
+        vendorModelId: model?.vendorModelId,
       });
       additions[voiceId] = providerVoiceId;
       console.log(`✓ ${voiceId} → ${providerVoiceId} (${samples.length} samples)`);
