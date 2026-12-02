@@ -86,13 +86,13 @@ const MARKS_DIR = resolve(import.meta.dir, '../../public/marks');
 
 describe('registry: ids, slugs, refs', () => {
   it('pins the collection counts (bump intentionally when adding entries)', () => {
-    // 13 providers / 28 models: the 12 vendors + 27 TTS models, plus the Human
+    // 13 providers / 29 models: the 12 vendors + 28 TTS models, plus the Human
     // baseline (provider `human`, model `human`). Two ElevenLabs entries are
-    // retired (2026-07-23), so the arena carries 26 of the 28.
+    // retired (2026-07-23), so the arena carries 27 of the 29.
     expect(BASE_PROVIDER_ENTRIES.length).toBe(13);
-    expect(BASE_MODEL_ENTRIES.length).toBe(28);
+    expect(BASE_MODEL_ENTRIES.length).toBe(29);
     expect(arenaProviderEntries().length).toBe(13);
-    expect(arenaModelEntries().length).toBe(26);
+    expect(arenaModelEntries().length).toBe(27);
     expect(BASE_MODEL_ENTRIES.filter((m) => m.status === 'unlisted')).toEqual([]);
   });
 
@@ -165,6 +165,7 @@ describe('registry: ids, slugs, refs', () => {
       'neuphonic-neu-hq',
       'speechify-simba-3-2',
       'fish-s21-pro',
+      'fish-s3-pro',
       'cartesia-sonic-36',
       'murf-falcon-21',
     ]);
@@ -466,6 +467,12 @@ const EXPECTED_MODELS = [
     name: 'S2.1-Pro',
   },
   {
+    id: 'fish-s3-pro',
+    arenaId: 'fish:s3-pro',
+    providerId: 'fish',
+    name: 'S3-Pro',
+  },
+  {
     id: 'human',
     arenaId: 'human:human',
     providerId: 'human',
@@ -532,9 +539,9 @@ describe('server/catalog derivation equality', () => {
         modelId: model.id,
       })),
     );
-    // 25 active TTS models x 4 voices + the Human baseline x 4 recorded
+    // 26 active TTS models x 4 voices + the Human baseline x 4 recorded
     // voices = 104 (retired models leave the variant matrix with the arena).
-    expect(VARIANTS.length).toBe(104);
+    expect(VARIANTS.length).toBe(108);
     expect(VARIANTS).toEqual(expectedVariants);
   });
 
@@ -1116,7 +1123,7 @@ describe('unlisted entries are excluded from every derived surface', () => {
         listedProviderEntries().some((entry) => entry.id === provider.id),
       ).toBe(false);
     }
-    expect(listedModelEntries().length).toBe(28);
+    expect(listedModelEntries().length).toBe(29);
     expect(listedProviderEntries().length).toBe(13);
   });
 });
@@ -1170,6 +1177,7 @@ describe('frozen URL slugs (adjusted for the Grok rename)', () => {
     expect(slugById.get('neuphonic-neu-hq')).toBe('neuphonic-neu-hq');
     expect(slugById.get('speechify-simba-3-2')).toBe('speechify-simba-3-2');
     expect(slugById.get('fish-s21-pro')).toBe('fish-s2-1-pro');
+    expect(slugById.get('fish-s3-pro')).toBe('fish-s3-pro');
     expect(slugById.get('human')).toBe('human');
     expect(slugById.get('murf-falcon-21')).toBe('murf-falcon-2-1');
     // Overlay slugs are frozen identity too: id and slug must already agree

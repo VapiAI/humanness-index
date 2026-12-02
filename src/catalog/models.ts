@@ -1861,6 +1861,74 @@ export const MODEL_ENTRIES: ModelEntry[] = [
       },
     ],
   },
+  {
+    id: 'fish-s3-pro',
+    slug: 'fish-s3-pro',
+    providerId: 'fish',
+    name: 'S3-Pro',
+    apiModelId: 's3-pro',
+    arenaApiId: 's3-pro',
+    status: 'active',
+    stats: {
+      latencyMs: pipelineTtfb(
+        123,
+        'Median of 50 sequential live streaming trials, December 2026, over the msgpack WebSocket stream on the default stock voice; includes network RTT from the benchmark machine.',
+        '2026-12-01',
+      ),
+      streaming: {
+        value: true,
+        sourceUrl:
+          'https://docs.fish.audio/api-reference/endpoint/websocket/tts-live',
+        asOf: '2026-12-01',
+        note: 'Realtime msgpack WebSocket stream alongside the batch HTTP endpoint.',
+      },
+      voiceCloning: {
+        value: 'instant, 10-30 s sample',
+        sourceUrl:
+          'https://docs.fish.audio/developer-guide/sdk-guide/cookbook/instant-voice-cloning',
+        asOf: '2026-12-01',
+        note: 'Reference audio can be passed per request or saved as a reusable voice model; the docs ask for 10 to 30 s of clean speech.',
+      },
+    },
+    voiceProfile: 31,
+    sample: {
+      fallbackClip: clip(
+        'voice-clara',
+        'fish',
+        's3-pro',
+        'clip-10',
+        'd0f086f0b31b50df5b2e7d604f02e4b6',
+      ),
+    },
+    copy: [
+      {
+        heading: 'Background',
+        paragraphs: [
+          'S3-Pro is the newest Fish Audio text to speech model, served through the same API and realtime WebSocket as S2.1-Pro under the model string s3-pro.',
+        ],
+        sourceUrls: [
+          'https://docs.fish.audio/api-reference/endpoint/websocket/tts-live',
+        ],
+      },
+      {
+        heading: 'At a glance',
+        paragraphs: [
+          'The Index team cloned the four licensed source voices on Fish Audio and rendered the S3-Pro arena clips through its realtime WebSocket API. Every clip was checked against the frozen script and hosted under the same frozen content hash scheme as every other model. In our 50 trial benchmark over the same WebSocket it returned first audio in a median of 123 ms including network time.',
+        ],
+        sourceUrls: [
+          'https://docs.fish.audio/api-reference/endpoint/websocket/tts-live',
+        ],
+      },
+    ],
+    faq: [
+      HOW_TESTED('S3-Pro'),
+      {
+        question: 'Which Fish Audio model and voices does the Index test?',
+        answer:
+          'The tested API model is s3-pro, using instant clones of Clara, Emma, Godfrey and Nelliot made by the Index team from short excerpts of the licensed source recordings. The S2.1-Pro clips were rendered by Fish Audio on its own clones of the same four voices.',
+      },
+    ],
+  },
 
   /* --------------------------------- Human -------------------------------- */
   // The Human baseline: the four source-voice actors reading the same 20
