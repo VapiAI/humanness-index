@@ -41,14 +41,15 @@ const REALTIME_WS_MODELS = new Set([
 ]);
 
 const apiKey = (): string => requireEnv('ELEVENLABS_API_KEY');
-const isV4 = (model: string): boolean => model === 'eleven_v4' || model === 'eleven_v4_turbo';
+const DIALOGUE_MODELS = new Set(['eleven_v4', 'eleven_v4_turbo', 'eleven_v3_conversational']);
+const usesDialogue = (model: string): boolean => DIALOGUE_MODELS.has(model);
 
 export const elevenlabs: ProviderTransport = {
   providerId: 'elevenlabs',
   apiKeyEnv: 'ELEVENLABS_API_KEY',
 
   synthesize: async ({ vendorModelId, providerVoiceId, text }) => {
-    if (isV4(vendorModelId)) {
+    if (usesDialogue(vendorModelId)) {
       return synthesizeDialogue(vendorModelId, providerVoiceId, text, apiKey());
     }
     return {
@@ -86,7 +87,7 @@ export const elevenlabs: ProviderTransport = {
   },
 
   ttfbPlanFor: (vendorModelId): TtfbPlan => {
-    if (isV4(vendorModelId)) {
+    if (usesDialogue(vendorModelId)) {
       const clara = requireVoiceMap('elevenlabs', vendorModelId)['voice-clara'];
       return dialogueTtfbPlan(vendorModelId, clara, apiKey());
     }

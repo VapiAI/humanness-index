@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4.5 -4 24 24" shape-rendering="crispEdges">
+  <title>elbic</title>
+  <rect x="-4.5" y="-4" width="24" height="24" rx="3" fill="#ffffff" shape-rendering="geometricPrecision"/>
+  <!-- Pixel-aligned glyph from elbic-tokens/logo/favicon.svg. -->
+  <g fill="#0b0b0b">
+    <rect x="0" y="4" width="1" height="8"/>
+    <rect x="2" y="2" width="1" height="12"/>
+    <rect x="4" y="1" width="1" height="3"/>
+    <rect x="4" y="7" width="1" height="2"/>
+    <rect x="4" y="11" width="1" height="4"/>
+    <rect x="6" y="0" width="1" height="3"/>
+    <rect x="6" y="7" width="1" height="2"/>
+    <rect x="6" y="12" width="1" height="4"/>
+    <rect x="8" y="0" width="1" height="3"/>
+    <rect x="8" y="7" width="1" height="2"/>
+    <rect x="8" y="12" width="1" height="4"/>
+    <rect x="10" y="1" width="1" height="3"/>
+    <rect x="10" y="7" width="1" height="2"/>
+    <rect x="10" y="11" width="1" height="4"/>
+    <rect x="12" y="2" width="1" height="7"/>
+    <rect x="12" y="13" width="1" height="1"/>
+    <rect x="14" y="4" width="1" height="5"/>
+  </g>
+</svg>

@@ -218,6 +218,24 @@ dropped in; the originals supersede them.)
   the human baseline and S2.1-Pro clips of the same voices. TTFB on the
   stock voice: median 123 ms; S2.1-Pro measured 191 ms the same night.
 
+- **Boson AI Higgs TTS 3 (2026-12-01)**: saved voices (`POST
+  /v1/audio/voices`) need a reference clip of at least 3 s plus its
+  transcript. The clones reuse the 28-second Fish excerpts, with Whisper
+  transcripts beside them in `clone-samples-fish/<voice>/<voice>.txt`.
+  Latency is null in the registry until a stable re-bench.
+
+- **KugelAudio Kugel 3.5 (2026-12-01)**: clones (`POST /v1/voices`, with
+  `speaker_consent: true`) use 28-second excerpts. Generation allows 3
+  concurrent requests, so run `humanness:clips` with `--concurrency 3`.
+
+- **Inworld TTS-2 Flash (2026-12-01)**: new Index-made clones on a fresh
+  Inworld workspace, not the clones behind the older Inworld entries,
+  from 18-second excerpts. The free plan allows 2 clone requests a minute.
+
+- **Smallest.ai Lightning v3.1 Pro (2026-12-01)**: clones use 9-second
+  excerpts (limit 5 to 15 s, 5 MB). `lightning_v3.1` was retired on
+  2026-11-30 and now routes to Pro.
+
 - **Murf (2026-10-27)**: Falcon 2.1 uses `falcon-2.1` explicitly. Older
   Falcon aliases now serve 2.1; Gen2 does not accept instant clones.
   `MURF_API_KEY` accepts the shared Development alias `MURF`. Cloning needs
